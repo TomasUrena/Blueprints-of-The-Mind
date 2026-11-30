@@ -24,21 +24,6 @@ func _on_color_color_changed(color: Color) -> void:
 	$COLOR/Label.add_theme_color_override("font_color", color.inverted())
 	pass # Replace with function body.
 
-func _on_text_pressed() -> void:
-	textMode.emit()
-	pass # Replace with function body.
-
-func _on_draw_pressed() -> void:
-	drawMode.emit()
-	pass # Replace with function body.
-
-func _on_square_pressed() -> void:
-	rectMode.emit()
-	pass # Replace with function body.
-
-func _on_circle_pressed() -> void:
-	circMode.emit()
-	pass # Replace with function body.
 
 func _on_save_pressed() -> void:
 	$FileDialog.visible = true
@@ -54,19 +39,22 @@ func _on_file_dialog_confirmed() -> void:
 
 func _on_square_toggled(toggled_on: bool) -> void:
 	if toggled_on:
-		$DRAW.button_pressed = false
-		$CIRCLE.button_pressed = false
-		$TEXT.button_pressed = false
 		rectMode.emit()
-	else:
-		$SQUARE.button_pressed = false
-		$DRAW.button_pressed = true
-		drawMode.emit()
-	pass # Replace with function body.
-	
 
 
 func _on_draw_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		drawMode.emit()
+	pass # Replace with function body.
+
+
+func _on_text_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		textMode.emit()
+	pass # Replace with function body.
+
+
+func _on_circle_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		circMode.emit()
 	pass # Replace with function body.

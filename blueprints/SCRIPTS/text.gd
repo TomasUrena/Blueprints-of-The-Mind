@@ -29,7 +29,7 @@ func update_pretext(text: String) -> void:
 	$LineEdit.placeholder_text = text
 
 func update_position(newPosition: Vector2) -> void:
-	$LineEdit.position = newPosition
+	position = newPosition 
 	
 func update_color(color: Color) -> void:
 	$LineEdit.add_theme_color_override("font_placeholder_color", color)

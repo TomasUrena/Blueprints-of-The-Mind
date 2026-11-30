@@ -5,42 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://be164scwgkcjn" path="res://ICONS/circle.png" id="3_bd0ma"]
 [ext_resource type="Texture2D" uid="uid://jmm1524xe0d1" path="res://ICONS/text.png" id="4_pvgwh"]
 [ext_resource type="Texture2D" uid="uid://dbjgppfbameu" path="res://ICONS/draw.png" id="5_ecs3w"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xpkol"]
-bg_color = Color(0, 0, 0, 0)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sljjk"]
-bg_color = Color(0, 0, 0, 0)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m3m2j"]
-bg_color = Color(1, 0, 0, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[ext_resource type="Texture2D" uid="uid://b4p0lb1qdo76g" path="res://ICONS/save_icon.png" id="6_bd0ma"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ru0x"]
 bg_color = Color(0, 1, 0, 1)
@@ -77,6 +42,9 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_bd0ma"]
+resource_name = "Toolbar"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yje8i"]
 bg_color = Color(1, 0.64705884, 0, 1)
@@ -279,26 +247,12 @@ offset_bottom = 648.0
 color = Color(0.12156863, 0.57254905, 1, 1)
 metadata/_edit_lock_ = true
 
-[node name="SELECT" type="Button" parent="." unique_id=1555596918]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 32.0
-offset_right = 112.0
-offset_bottom = 88.0
-focus_mode = 0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_xpkol")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_sljjk")
-theme_override_styles/hover = SubResource("StyleBoxFlat_m3m2j")
-text = "SELECT"
-
 [node name="SQUARE" type="Button" parent="." unique_id=357422530]
 layout_mode = 0
 offset_left = 24.0
-offset_top = 104.0
+offset_top = 24.0
 offset_right = 104.0
-offset_bottom = 184.0
+offset_bottom = 104.0
 focus_mode = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -306,28 +260,31 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_3ru0x")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_3jy66")
 theme_override_styles/hover = SubResource("StyleBoxFlat_58yds")
 toggle_mode = true
+button_group = SubResource("ButtonGroup_bd0ma")
 icon = ExtResource("2_5gr64")
 
 [node name="CIRCLE" type="Button" parent="." unique_id=101020177]
 layout_mode = 0
 offset_left = 24.0
-offset_top = 200.0
+offset_top = 128.0
 offset_right = 104.0
-offset_bottom = 280.0
+offset_bottom = 208.0
 focus_mode = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_yje8i")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4yc50")
 theme_override_styles/hover = SubResource("StyleBoxFlat_db440")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_bd0ma")
 icon = ExtResource("3_bd0ma")
 
 [node name="TEXT" type="Button" parent="." unique_id=423486659]
 layout_mode = 0
 offset_left = 24.0
-offset_top = 296.0
+offset_top = 232.0
 offset_right = 104.0
-offset_bottom = 376.0
+offset_bottom = 312.0
 focus_mode = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -335,14 +292,16 @@ theme_override_fonts/font = SubResource("SystemFont_stkrk")
 theme_override_styles/normal = SubResource("StyleBoxFlat_84qxx")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_sw6fu")
 theme_override_styles/hover = SubResource("StyleBoxFlat_koujc")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_bd0ma")
 icon = ExtResource("4_pvgwh")
 
 [node name="DRAW" type="Button" parent="." unique_id=868823551]
 layout_mode = 0
 offset_left = 24.0
-offset_top = 392.0
+offset_top = 336.0
 offset_right = 104.0
-offset_bottom = 472.0
+offset_bottom = 416.0
 focus_mode = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -352,14 +311,15 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_pvgwh")
 theme_override_styles/hover = SubResource("StyleBoxFlat_ecs3w")
 toggle_mode = true
 button_pressed = true
+button_group = SubResource("ButtonGroup_bd0ma")
 icon = ExtResource("5_ecs3w")
 
 [node name="SAVE" type="Button" parent="." unique_id=1185569155]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 488.0
-offset_right = 112.0
-offset_bottom = 544.0
+offset_left = 24.0
+offset_top = 440.0
+offset_right = 104.0
+offset_bottom = 520.0
 focus_mode = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
@@ -367,7 +327,7 @@ theme_override_fonts/font = SubResource("SystemFont_bjjm2")
 theme_override_styles/normal = SubResource("StyleBoxFlat_gcptm")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_stkrk")
 theme_override_styles/hover = SubResource("StyleBoxFlat_5gr64")
-text = "SAVE"
+icon = ExtResource("6_bd0ma")
 
 [node name="COLOR" type="ColorPickerButton" parent="." unique_id=894272436]
 layout_mode = 0
@@ -401,11 +361,9 @@ visible = true
 access = 2
 filters = PackedStringArray("*.png", "*.jpg", "*.jpeg", "*.webp")
 
-[connection signal="pressed" from="SQUARE" to="." method="_on_square_pressed"]
 [connection signal="toggled" from="SQUARE" to="." method="_on_square_toggled"]
-[connection signal="pressed" from="CIRCLE" to="." method="_on_circle_pressed"]
-[connection signal="pressed" from="TEXT" to="." method="_on_text_pressed"]
-[connection signal="pressed" from="DRAW" to="." method="_on_draw_pressed"]
+[connection signal="toggled" from="CIRCLE" to="." method="_on_circle_toggled"]
+[connection signal="toggled" from="TEXT" to="." method="_on_text_toggled"]
 [connection signal="toggled" from="DRAW" to="." method="_on_draw_toggled"]
 [connection signal="pressed" from="SAVE" to="." method="_on_save_pressed"]
 [connection signal="color_changed" from="COLOR" to="." method="_on_color_color_changed"]

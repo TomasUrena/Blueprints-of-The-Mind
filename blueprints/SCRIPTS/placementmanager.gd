@@ -47,6 +47,8 @@ var current_stroke_items: Array[Dictionary] = []
 
 var previous_grid_position: Vector2 = Vector2.ZERO 
 
+var text_positions: Array[Dictionary] = []
+
 func _ready() -> void:
 	hud.update_room_size(
 		ROOM_SIZE.x / CELL_SIZE * METERS_PER_CELL,
@@ -128,6 +130,7 @@ func _input(event: InputEvent) -> void:
 				undo_redo.add_do_method(_add_label.bind(instance))
 				undo_redo.add_undo_method(_remove_label.bind(instance))
 				undo_redo.commit_action()
+				print("DRAWN POSITION: " + str(preview_position))
 		elif current_mode == ToolMode.DRAW:
 			if event.pressed:
 				_pressed = true
@@ -388,17 +391,19 @@ func save_design(path: String) -> void:
 	# Copy text labels into the export renderer.
 	for label in placed_labels:
 		var label_copy = label.duplicate()
+		print(label_copy.position) 
+		print(label.position)
 
 		# Prevent the copied label from processing editor input.
-		label_copy.process_mode = Node.PROCESS_MODE_DISABLED
+		#label_copy.process_mode = Node.PROCESS_MODE_DISABLED
 
 		renderer.add_child(label_copy)
 
 		# Offset the label to match the exported drawing.
 		# Preserve the label's original position.
-		label_copy.position = label.position
-		label_copy.rotation = label.rotation
-		label_copy.scale = label.scale
+		#label_copy.position = label.position
+		#label_copy.rotation = label.rotation
+		#label_copy.scale = label.scale
 
 	# Move the drawing so its top-left corner is at (0, 0).
 	renderer.position = -bounds.position
@@ -471,32 +476,14 @@ func get_drawing_bounds() -> Rect2:
 	for label in placed_labels:
 		if not is_instance_valid(label):
 			continue
-
-		var label_rect: Rect2
-
 		if label is Control:
-			label_rect = label.get_global_rect()
-		elif label is Node2D:
-			label_rect = Rect2(
-				label.global_position,
-				Vector2(1, 1)
-			)
-		else:
-			continue
+			min_position.x = minf(min_position.x, label.position.x)
+			min_position.y = minf(min_position.y, label.position.y)
 
-		# Convert global coordinates into this drawing node's local coordinates.
-		var local_rect := Rect2(
-			to_local(label_rect.position),
-			label_rect.size
-		)
+			max_position.x = maxf(max_position.x, label.position.x)
+			max_position.y = maxf(max_position.y, label.position.y)
 
-		min_position.x = minf(min_position.x, local_rect.position.x)
-		min_position.y = minf(min_position.y, local_rect.position.y)
-
-		max_position.x = maxf(max_position.x, local_rect.end.x)
-		max_position.y = maxf(max_position.y, local_rect.end.y)
-
-		has_drawing = true
+			has_drawing = true
 
 	if not has_drawing:
 		return Rect2()
