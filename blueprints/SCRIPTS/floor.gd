@@ -5,6 +5,8 @@ extends Node2D
 @export var cell_size: int = 32
 @export var meters_per_cell: float = 0.5
 
+# This function is to draw the floor of the canvas 
+# With its color and grid lines
 func _draw() -> void:
 	draw_rect(
 		Rect2(Vector2.ZERO, room_size),
@@ -27,7 +29,6 @@ func _draw() -> void:
 	var font = ThemeDB.fallback_font
 	var font_size = 12
 	var step = cell_size * 2
-	#var label_meters = meters_per_cell * 2.0
 	for x in range(0, int(room_size.x), step):
 		var meters = float(x / cell_size) * meters_per_cell
 		draw_string(

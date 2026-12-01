@@ -13,36 +13,31 @@ var movement: bool = true
 func _ready() -> void:
 	position = ROOM_SIZE / 2
 
-var sprint: float = 1.25
-var sprinting: bool = false
-
+# This function monitors for input for the users movement. 
 func _process(delta: float) -> void:
-	var direction := Vector2.ZERO
+	var direction = Vector2.ZERO
 	if !movement:
 		return
 	if Input.is_action_pressed("ui_right") or Input.is_key_pressed(KEY_D):
 		direction.x += 1
-
 	if Input.is_action_pressed("ui_left") or Input.is_key_pressed(KEY_A):
 		direction.x -= 1
-
 	if Input.is_action_pressed("ui_down") or Input.is_key_pressed(KEY_S):
 		direction.y += 1
-
 	if Input.is_action_pressed("ui_up") or Input.is_key_pressed(KEY_W):
 		direction.y -= 1
-
 	if direction != Vector2.ZERO:
 		position += direction.normalized() * move_speed * delta
-		
 	if Input.is_action_pressed("Sprint"):
 		move_speed = 1500
 	else:
 		move_speed = 500
 
-var dragging := false
-var last_mouse_position := Vector2.ZERO
 
+var dragging = false
+var last_mouse_position = Vector2.ZERO
+
+# This function takes care of all inputs revolving around zooming. 
 func _input(event: InputEvent) -> void:
 	if get_viewport().gui_get_hovered_control() != null:
 		return
@@ -61,13 +56,8 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMagnifyGesture:
 		zoom = (zoom * event.factor).clamp(Vector2.ONE * min_zoom, Vector2.ONE * max_zoom)
 
-func _on_placementmanager_stop_moving() -> void:
-	movement = false
-	print("SIGNAL TO CAMERA CONNECTED")
-	pass # Replace with function body.
-	
 func continueMoving() -> void:
 	movement = true
-	
+
 func stopMoving() -> void:
 	movement = false
