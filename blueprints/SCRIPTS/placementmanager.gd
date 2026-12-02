@@ -330,8 +330,7 @@ func add_grid_pixel(grid_position: Vector2) -> void:
 	current_stroke_items.append({
 		"position": pixel_position,
 		"size": Vector2(CELL_SIZE, CELL_SIZE),
-		"color": color
-	})
+		"color": color})
 
 # This function creates a subviewport that contains the full drawing
 # and gets the image to give to the user as a png. 
@@ -376,7 +375,6 @@ func save_design(path: String) -> void:
 			print("Image saved successfully!")
 		else:
 			print("Error saving image: ", error)
-
 
 func _on_toolbar_save(path: String) -> void:
 	save_design(path) 

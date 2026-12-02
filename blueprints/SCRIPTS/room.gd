@@ -11,3 +11,10 @@ func _on_placementmanager_movement() -> void:
 
 func _on_placementmanager_stop_camera() -> void:
 	$CAMERA.stopMoving()
+
+func _on_toolbar_movement(movement : bool) -> void:
+	if movement:
+		$CAMERA.continueMoving()
+	else:
+		$CAMERA.stopMoving()
+	pass # Replace with function body.

@@ -33,7 +33,6 @@ func _process(delta: float) -> void:
 	else:
 		move_speed = 500
 
-
 var dragging = false
 var last_mouse_position = Vector2.ZERO
 
