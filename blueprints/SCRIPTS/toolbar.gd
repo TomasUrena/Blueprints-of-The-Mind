@@ -12,13 +12,14 @@ signal movement(bool)
 
 func _ready() -> void:
 	$FileDialog.visible = false 
+	$COLOR/ICON.modulate = $COLOR.color.inverted()
 
 func _process(_delta: float) -> void:
 	pass
 
 func _on_color_color_changed(color: Color) -> void:
 	changedColor.emit(color)
-	$COLOR/Label.add_theme_color_override("font_color", color.inverted())
+	$COLOR/ICON.modulate = $COLOR.color.inverted()
 
 func _on_save_pressed() -> void:
 	$FileDialog.visible = true
